@@ -1,0 +1,71 @@
+@import "tailwindcss" source("..");
+
+@source "../app/**/*.{js,ts,jsx,tsx,mdx}";
+@source "../components/**/*.{js,ts,jsx,tsx,mdx}";
+@source "../lib/**/*.{js,ts,jsx,tsx}";
+
+@theme {
+  --color-gxarha-red: #e31e24;
+  --color-gxarha-red-dark: #b8181d;
+  --color-gxarha-black: #000000;
+  --color-gxarha-gray: #1a1a1a;
+  --color-gxarha-gray-light: #2a2a2a;
+  --color-gxarha-muted: #a3a3a3;
+  --font-display: var(--font-bebas);
+  --font-body: var(--font-montserrat);
+  --font-script: var(--font-great-vibes);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-gxarha-black text-white antialiased;
+    font-family: var(--font-body), system-ui, sans-serif;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+@layer utilities {
+  .text-stroke {
+    -webkit-text-stroke: 1px rgba(255, 255, 255, 0.15);
+  }
+
+  .hero-title {
+    font-family: var(--font-display), impact, sans-serif;
+    letter-spacing: 0.04em;
+    line-height: 0.9;
+  }
+
+  .section-title {
+    font-family: var(--font-display), impact, sans-serif;
+    letter-spacing: 0.08em;
+  }
+
+  .script-signature {
+    font-family: var(--font-script), cursive;
+  }
+
+  .red-bar {
+    @apply inline-block bg-gxarha-red px-4 py-2 text-sm font-semibold uppercase tracking-widest text-white;
+  }
+
+  .card-border {
+    @apply border border-gxarha-red/40 transition-colors duration-200 hover:border-gxarha-red;
+  }
+}
