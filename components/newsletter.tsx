@@ -45,20 +45,30 @@ export function Newsletter({
   }
 
   return (
-    <section className="border-t border-white/10">
-      <div className="mx-auto grid max-w-7xl gap-10 px-4 py-16 md:grid-cols-2 lg:px-6">
-        <blockquote className="space-y-4">
-          <span className="text-6xl leading-none text-gxarha-red">&ldquo;</span>
-          <p className="section-title text-2xl leading-tight text-white md:text-3xl">
-            {siteConfig.quote.toUpperCase()}
-          </p>
-          <footer className="script-signature text-2xl text-gxarha-red">— Gxarha</footer>
+    <section className="bg-gxarha-black">
+      <div className="mx-auto flex max-w-[1440px] flex-col items-start gap-10 px-4 py-8 lg:flex-row lg:items-center lg:justify-between lg:px-16">
+        <blockquote className="flex items-start gap-4">
+          <span className="section-title text-[60px] leading-none text-gxarha-red">
+            &ldquo;
+          </span>
+          <div className="pt-2">
+            <p className="section-title max-w-md text-xl uppercase leading-tight text-white">
+              {siteConfig.quote.toUpperCase()}
+            </p>
+            <footer className="script-signature mt-1 text-3xl text-gxarha-red">
+              — Gxarha
+            </footer>
+          </div>
         </blockquote>
 
-        <div className="space-y-4">
-          <h2 className="section-title text-2xl tracking-widest text-white">{title}</h2>
-          <p className="text-sm text-gxarha-muted">{description}</p>
-          <form className="flex flex-col gap-3 sm:flex-row">
+        <div className="flex flex-col items-start gap-4 sm:flex-row sm:items-center">
+          <div className="shrink-0">
+            <h2 className="text-sm font-bold uppercase tracking-wide text-white">
+              {title}
+            </h2>
+            <p className="text-xs text-gxarha-muted">{description}</p>
+          </div>
+          <form className="flex w-full flex-col gap-3 sm:flex-row">
             <label htmlFor="newsletter-email" className="sr-only">
               Email address
             </label>
@@ -66,11 +76,11 @@ export function Newsletter({
               id="newsletter-email"
               type="email"
               placeholder="Enter your email"
-              className="flex-1 border border-white/20 bg-gxarha-gray px-4 py-3 text-sm text-white placeholder:text-white/40 focus:border-gxarha-red focus:outline-none"
+              className="w-full border border-[#333] bg-[#1a1a1a] px-4 py-3 text-sm text-white placeholder:text-white/40 focus:border-gxarha-red focus:outline-none sm:w-[300px]"
             />
             <button
               type="submit"
-              className="cursor-pointer bg-gxarha-red px-6 py-3 text-xs font-bold uppercase tracking-widest text-white transition-colors duration-200 hover:bg-gxarha-red-dark"
+              className="cursor-pointer bg-gxarha-red px-6 py-3 text-xs font-bold uppercase tracking-wide text-white transition-colors duration-200 hover:bg-gxarha-red-dark"
             >
               Subscribe
             </button>

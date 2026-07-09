@@ -107,7 +107,7 @@ const statIcons = [Youtube, AudioLines, Mic, Disc3];
 
 export function HomeHero({ stats }: HomeHeroProps) {
   return (
-    <section className="relative overflow-hidden pt-20 lg:min-h-screen">
+    <section className="relative overflow-hidden pt-[72px] lg:h-[92vh]">
       <Image
         src="/assets/hero-backgrounds/home.png"
         alt=""
@@ -116,76 +116,79 @@ export function HomeHero({ stats }: HomeHeroProps) {
         className="object-cover object-center"
         sizes="100vw"
       />
-      {/* Cinematic red/black wash matching the design */}
-      <div className="absolute inset-0 bg-gradient-to-r from-black via-black/60 to-black/20" />
-      <div className="absolute inset-0 bg-gradient-to-t from-black via-black/30 to-black/60" />
-      <div className="absolute inset-0 bg-[radial-gradient(circle_at_60%_40%,rgba(227,30,36,0.25),transparent_60%)]" />
+      {/* Cinematic dark/red grade to match the concert-poster reference */}
+      <div className="absolute inset-0 bg-black/55" />
+      <div className="absolute inset-0 bg-gradient-to-r from-black/85 via-black/40 to-black/60" />
+      <div className="absolute inset-0 bg-[radial-gradient(circle_at_78%_38%,rgba(211,47,47,0.35),transparent_55%)]" />
+      <div className="absolute inset-x-0 bottom-0 h-40 bg-gradient-to-t from-gxarha-black to-transparent" />
 
-      {/* Portrait cutout — centered, anchored to the bottom, sitting behind the copy */}
-      <div className="pointer-events-none absolute inset-x-0 bottom-0 z-10 flex justify-center lg:left-1/2 lg:right-auto lg:-translate-x-1/2">
+      {/* Portrait cutout — centered slightly right, anchored to the bottom, overlapping the headline */}
+      <div className="pointer-events-none absolute inset-x-0 bottom-0 z-10 flex justify-center lg:left-[54%] lg:right-auto lg:-translate-x-1/2">
         <Image
           src="/assets/overlays/gxarha6.png"
           alt="Gxarha"
           width={620}
           height={840}
           priority
-          className="h-[52vh] w-auto max-w-none object-contain object-bottom drop-shadow-2xl sm:h-[62vh] lg:h-[88vh]"
+          className="h-[52vh] w-auto max-w-none object-contain object-bottom sm:h-[62vh] lg:h-[80vh]"
         />
       </div>
 
-      <div className="relative z-20 mx-auto grid max-w-7xl items-center gap-10 px-4 py-12 lg:min-h-[calc(100vh-5rem)] lg:grid-cols-2 lg:px-6 lg:py-16">
+      <div className="relative z-20 mx-auto flex h-full max-w-[1440px] flex-col justify-center gap-10 px-4 py-12 lg:flex-row lg:items-center lg:justify-between lg:px-16 lg:py-0">
         {/* Left — headline block */}
-        <div className="space-y-6 text-center lg:text-left">
-          <p className="text-xs font-semibold uppercase tracking-[0.25em] text-gxarha-red">
-            Artist. Entrepreneur. Community Builder.
+        <div className="max-w-xl space-y-5 text-center lg:text-left">
+          <p className="text-[13px] font-medium uppercase text-white">
+            <span className="text-gxarha-red">Artist.</span> Entrepreneur. Community Builder.
           </p>
-          <h1 className="hero-title text-7xl text-white drop-shadow-[0_4px_20px_rgba(0,0,0,0.8)] sm:text-8xl md:text-9xl">
+          <h1 className="hero-title text-white [font-size:clamp(72px,14vw,180px)]">
             GXARHA
           </h1>
-          <p className="red-bar mx-auto text-xs sm:text-sm lg:mx-0">
-            Building Music. Building Brands. Building People.
-          </p>
-          <p className="mx-auto max-w-lg text-sm leading-relaxed text-white/80 md:text-base lg:mx-0">
+          <div className="inline-block bg-gxarha-red px-4 py-2">
+            <p className="text-xs font-bold uppercase tracking-wide text-white sm:text-sm">
+              Building Music. Building Brands. Building People.
+            </p>
+          </div>
+          <p className="mx-auto max-w-md text-[15px] leading-relaxed text-[#e5e5e5] lg:mx-0">
             Proudly Xhosa. Proudly South African. From the Eastern Cape to the nation — a
             movement in music, business and community.
           </p>
-          <div className="flex flex-wrap justify-center gap-4 lg:justify-start">
-            <Button href="/music" className="gap-2">
+          <div className="flex flex-wrap justify-center gap-4 pt-2 lg:justify-start">
+            <Button href="/music" className="gap-2 px-7 py-3.5 text-[13px]">
               <Play className="h-4 w-4 fill-current" />
               Listen Now
             </Button>
-            <Button href="/bookings" variant="outline">
+            <Button href="/bookings" variant="outline" className="px-7 py-3.5 text-[13px]">
               Book Gxarha
             </Button>
           </div>
         </div>
 
-        {/* Right — script overlay + stats card */}
-        <div className="flex flex-col items-center gap-8 lg:items-end">
+        {/* Right — script overlay + stats panel */}
+        <div className="flex flex-col items-center gap-8 lg:items-end lg:self-center">
           <Image
             src="/assets/overlays/eastern-cape-to-the-nation.png"
             alt="Eastern Cape to the Nation"
-            width={280}
-            height={120}
-            className="h-auto w-44 object-contain md:w-60"
+            width={320}
+            height={140}
+            className="hidden h-auto w-[280px] object-contain lg:block"
           />
-          <ul className="w-full max-w-xs space-y-2 rounded-md border border-white/10 bg-black/60 p-4 backdrop-blur-sm">
+          <ul className="w-[300px] max-w-full border border-white/[0.08] bg-black/55 backdrop-blur-sm">
             {stats.map((stat, index) => {
               const Icon = statIcons[index % statIcons.length];
               return (
                 <li
                   key={stat.label}
-                  className="flex items-center gap-3 rounded-sm px-2 py-2 transition-colors duration-200 hover:bg-white/5"
+                  className="flex items-center gap-4 border-b border-white/10 px-5 py-4 last:border-b-0"
                 >
-                  <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-sm bg-gxarha-red/15 text-gxarha-red">
-                    <Icon className="h-5 w-5" />
-                  </span>
-                  <span className="section-title text-2xl leading-none text-white md:text-3xl">
-                    {stat.value}
-                  </span>
-                  <span className="text-[10px] font-semibold uppercase leading-tight tracking-widest text-white/70">
-                    {stat.label}
-                  </span>
+                  <Icon className="h-[22px] w-[22px] shrink-0 text-gxarha-red" />
+                  <div className="flex flex-col leading-none">
+                    <span className="section-title text-[26px] text-white">
+                      {stat.value}
+                    </span>
+                    <span className="mt-1 text-[10px] font-medium uppercase tracking-wide text-gxarha-muted">
+                      {stat.label}
+                    </span>
+                  </div>
                 </li>
               );
             })}

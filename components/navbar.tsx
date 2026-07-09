@@ -15,8 +15,8 @@ export function Navbar() {
   const [open, setOpen] = useState(false);
 
   return (
-    <header className="fixed inset-x-0 top-0 z-50 border-b border-white/5 bg-black/80 backdrop-blur-md">
-      <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-3 lg:px-6">
+    <header className="fixed inset-x-0 top-0 z-50 bg-transparent">
+      <div className="mx-auto flex h-[72px] max-w-[1440px] items-center justify-between gap-6 px-4 lg:px-8">
         <Link href="/" className="relative z-10 shrink-0 cursor-pointer">
           <Image
             src="/assets/overlays/gxarha-logo.png"
@@ -30,7 +30,7 @@ export function Navbar() {
 
         <nav
           className={cn(
-            "fixed inset-0 top-[57px] flex flex-col gap-1 bg-black/95 p-6 transition-transform duration-200 lg:static lg:inset-auto lg:top-auto lg:flex lg:flex-1 lg:flex-row lg:items-center lg:justify-center lg:gap-1 lg:bg-transparent lg:p-0",
+            "fixed inset-0 top-[72px] flex flex-col gap-1 bg-black/95 p-6 transition-transform duration-200 lg:static lg:inset-auto lg:top-auto lg:flex lg:flex-1 lg:flex-row lg:items-center lg:justify-center lg:gap-7 lg:bg-transparent lg:p-0",
             open ? "translate-x-0" : "translate-x-full lg:translate-x-0",
           )}
           aria-label="Main navigation"
@@ -46,10 +46,10 @@ export function Navbar() {
                 href={item.href}
                 onClick={() => setOpen(false)}
                 className={cn(
-                  "cursor-pointer px-3 py-2 text-[10px] font-semibold uppercase tracking-[0.15em] transition-colors duration-200 md:text-[11px]",
+                  "cursor-pointer whitespace-nowrap py-2 text-[13px] font-medium uppercase transition-colors duration-200 lg:py-0",
                   active
-                    ? "text-gxarha-red"
-                    : "text-white/80 hover:text-gxarha-red",
+                    ? "text-gxarha-red lg:border-b-2 lg:border-gxarha-red lg:pb-1"
+                    : "text-white hover:text-gxarha-red",
                 )}
               >
                 {item.label}
@@ -58,9 +58,9 @@ export function Navbar() {
           })}
         </nav>
 
-        <div className="relative z-10 flex items-center gap-3">
-          <SocialIcons className="hidden xl:flex" />
-          <Button href="/bookings" variant="ghost" className="hidden sm:inline-flex px-4 py-2 text-[10px]">
+        <div className="relative z-10 flex items-center gap-5">
+          <SocialIcons className="hidden xl:flex" iconClassName="h-[18px] w-[18px]" />
+          <Button href="/bookings" variant="ghost" className="hidden px-6 py-2.5 text-[13px] tracking-normal sm:inline-flex">
             Book Gxarha
           </Button>
           <button

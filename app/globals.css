@@ -5,14 +5,14 @@
 @source "../lib/**/*.{js,ts,jsx,tsx}";
 
 @theme {
-  --color-gxarha-red: #e31e24;
-  --color-gxarha-red-dark: #b8181d;
-  --color-gxarha-black: #000000;
+  --color-gxarha-red: #d32f2f;
+  --color-gxarha-red-dark: #b71c1c;
+  --color-gxarha-black: #0a0a0a;
   --color-gxarha-gray: #1a1a1a;
   --color-gxarha-gray-light: #2a2a2a;
-  --color-gxarha-muted: #a3a3a3;
-  --font-display: var(--font-bebas);
-  --font-body: var(--font-montserrat);
+  --color-gxarha-muted: #b5b5b5;
+  --font-display: var(--font-anton);
+  --font-body: var(--font-inter);
   --font-script: var(--font-great-vibes);
 }
 
@@ -48,13 +48,14 @@
 
   .hero-title {
     font-family: var(--font-display), impact, sans-serif;
-    letter-spacing: 0.04em;
-    line-height: 0.9;
+    letter-spacing: -0.01em;
+    line-height: 0.95;
   }
 
   .section-title {
     font-family: var(--font-display), impact, sans-serif;
-    letter-spacing: 0.08em;
+    letter-spacing: -0.01em;
+    line-height: 0.95;
   }
 
   .script-signature {

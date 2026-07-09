@@ -1,19 +1,19 @@
 import type { Metadata } from "next";
-import { Bebas_Neue, Great_Vibes, Montserrat } from "next/font/google";
+import { Anton, Great_Vibes, Inter } from "next/font/google";
 import { Navbar } from "@/components/navbar";
 import { Footer } from "@/components/footer";
 import "./globals.css";
 
-const bebas = Bebas_Neue({
+const anton = Anton({
   weight: "400",
   subsets: ["latin"],
-  variable: "--font-bebas",
+  variable: "--font-anton",
   display: "swap",
 });
 
-const montserrat = Montserrat({
+const inter = Inter({
   subsets: ["latin"],
-  variable: "--font-montserrat",
+  variable: "--font-inter",
   display: "swap",
 });
 
@@ -41,7 +41,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${bebas.variable} ${montserrat.variable} ${greatVibes.variable}`}
+      className={`${anton.variable} ${inter.variable} ${greatVibes.variable} bg-gxarha-black`}
     >
       <body className="min-h-screen">
         <Navbar />

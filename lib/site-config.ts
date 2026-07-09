@@ -40,14 +40,14 @@ export const siteConfig = {
     { href: "/contact", label: "Contact" },
   ],
   featuredOn: [
-    { name: "SABC 2", logo: "/assets/media-logos/sabc-2.jpg" },
-    { name: "Ukhozi FM", logo: "/assets/media-logos/ukhozi-fm.gif" },
-    { name: "Umhlobo Wenene FM", logo: "/assets/media-logos/umhlobo-wenene-fm.png" },
-    { name: "TruFM", logo: "/assets/media-logos/trufm.png" },
-    { name: "Ligwalagwala FM", logo: "/assets/media-logos/ligwalagwala-fm.gif" },
-    { name: "Impuma Ka PA TV", logo: null },
-    { name: "Zibonele", logo: "/assets/media-logos/zibonele-fm.jpeg" },
-    { name: "SAUMA HD Radio", logo: "/assets/media-logos/sauma-hd-radio.png" },
+    { name: "SABC 2", logo: "/assets/media-logos/sabc-2.jpg", invert: true },
+    { name: "Ukhozi FM", logo: "/assets/media-logos/ukhozi-fm.gif", invert: true },
+    { name: "Umhlobo Wenene FM", logo: "/assets/media-logos/umhlobo-wenene-fm.png", invert: true },
+    { name: "TruFM", logo: "/assets/media-logos/trufm.png", invert: true },
+    { name: "Ligwalagwala FM", logo: "/assets/media-logos/ligwalagwala-fm.gif", invert: true },
+    { name: "Impuma Ka PA TV", logo: null, invert: false },
+    { name: "Zibonele", logo: "/assets/media-logos/zibonele-fm.jpeg", invert: true },
+    { name: "SAUMA HD Radio", logo: "/assets/media-logos/sauma-hd-radio.png", invert: false },
   ],
   timeline: [
     {

@@ -17,9 +17,15 @@ const icons = [
   { href: siteConfig.social.facebook, label: "Facebook", Icon: Facebook },
 ];
 
-export function SocialIcons({ className }: { className?: string }) {
+export function SocialIcons({
+  className,
+  iconClassName = "h-4 w-4",
+}: {
+  className?: string;
+  iconClassName?: string;
+}) {
   return (
-    <div className={cn("flex items-center gap-3", className)}>
+    <div className={cn("flex items-center gap-4", className)}>
       {icons.map(({ href, label, Icon }) => (
         <a
           key={label}
@@ -27,9 +33,9 @@ export function SocialIcons({ className }: { className?: string }) {
           target="_blank"
           rel="noopener noreferrer"
           aria-label={label}
-          className="cursor-pointer text-white/70 transition-colors duration-200 hover:text-gxarha-red"
+          className="cursor-pointer text-white transition-colors duration-200 hover:text-gxarha-red"
         >
-          <Icon className="h-4 w-4" />
+          <Icon className={iconClassName} />
         </a>
       ))}
     </div>
