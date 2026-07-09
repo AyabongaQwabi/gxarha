@@ -40,23 +40,32 @@ export function FeatureCards() {
         <Link
           key={card.title}
           href={card.href}
-          className="card-border group relative flex min-h-72 cursor-pointer flex-col justify-end overflow-hidden bg-gxarha-gray"
+          className="card-border group relative flex min-h-44 cursor-pointer overflow-hidden bg-gxarha-gray"
         >
-          <Image
-            src={card.image}
-            alt=""
-            fill
-            className="object-cover opacity-40 grayscale transition-all duration-300 group-hover:scale-105 group-hover:opacity-60"
-            sizes="(max-width: 768px) 100vw, 25vw"
-          />
-          <div className="absolute inset-0 bg-gradient-to-t from-black via-black/60 to-transparent" />
-          <div className="relative space-y-2 p-6">
-            <h3 className="section-title text-xl text-white">{card.title}</h3>
-            <p className="text-sm text-white/70">{card.description}</p>
+          {/* Text — left half */}
+          <div className="relative z-10 flex flex-1 flex-col justify-between gap-3 p-5">
+            <div className="space-y-2">
+              <h3 className="section-title text-2xl leading-none text-white">
+                {card.title}
+              </h3>
+              <p className="text-xs text-white/70">{card.description}</p>
+            </div>
             <span className="inline-flex items-center gap-1 text-xs font-bold uppercase tracking-widest text-gxarha-red transition-colors duration-200 group-hover:text-white">
               {card.cta}
-              <ArrowRight className="h-3 w-3" />
+              <ArrowRight className="h-3 w-3 transition-transform duration-200 group-hover:translate-x-1" />
             </span>
+          </div>
+
+          {/* Photo — right half */}
+          <div className="relative w-2/5 shrink-0 overflow-hidden">
+            <Image
+              src={card.image}
+              alt=""
+              fill
+              className="object-cover grayscale transition-all duration-300 group-hover:scale-105 group-hover:grayscale-0"
+              sizes="(max-width: 768px) 40vw, 12vw"
+            />
+            <div className="absolute inset-0 bg-gradient-to-r from-gxarha-gray via-transparent to-transparent" />
           </div>
         </Link>
       ))}
